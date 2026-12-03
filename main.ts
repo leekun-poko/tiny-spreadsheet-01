@@ -1,5 +1,5 @@
 import{mkdirSync,readdirSync,readFileSync,writeFileSync}from"node:fs";
-const I=process.env.MAKEFUN_INPUT_DIR??"/input",O=process.env.MAKEFUN_OUTPUT_DIR??"/output",er=c=>({c}),X=v=>v!==null&&typeof v==="object",xy=s=>[s.charCodeAt(0)-64,+s.slice(1)],mn=Math.min,mx=Math.max,EV=er("#VALUE!"),EZ=er("#DIV/0!"),ER=er("#REF!"),EN=er("#NAME?"),EA=er("#N/A"),EU=er("#NUM!"),EC=er("#CIRC!"),fin=x=>Number.isFinite(x)?x:EU,E0=Date.UTC(1899,11,30),DAY=86400000,TOK=/\s*(?:(\d+(?:\.\d+)?)|("(?:[^"]|"")*")|(\$?[A-Z]\$?[1-9]\d?(?::\$?[A-Z]\$?[1-9]\d?)?)(?![A-Za-z0-9_.])|([A-Za-z_][A-Za-z0-9_.]*)|(<>|<=|>=|[-+*/^&=<>%(),]))/y,NTX=/^([+-]?(?:\d+(?:\.\d*)?))(%?)$/;
+const I=process.env.MAKEFUN_INPUT_DIR??"/input",O=process.env.MAKEFUN_OUTPUT_DIR??"/output",er=c=>({c}),X=v=>v!==null&&typeof v==="object",xy=s=>[s.charCodeAt(0)-64,+s.slice(1)],mn=Math.min,mx=Math.max,EV=er("#VALUE!"),EZ=er("#DIV/0!"),ER=er("#REF!"),EN=er("#NAME?"),EA=er("#N/A"),EU=er("#NUM!"),EC=er("#CIRC!"),E0=Date.UTC(1899,11,30),DAY=86400000,TOK=/\s*(?:(\d+(?:\.\d+)?)|("(?:[^"]|"")*")|(\$?[A-Z]\$?[1-9]\d?(?::\$?[A-Z]\$?[1-9]\d?)?)(?![A-Za-z0-9_.])|([A-Za-z_][A-Za-z0-9_.]*)|(<>|<=|>=|[-+*/^&=<>%(),]))/y,NTX=/^([+-]?(?:\d+(?:\.\d*)?))(%?)$/;
 function parse(src){const ts=[];let m;TOK.lastIndex=0;while(TOK.lastIndex<src.length&&(m=TOK.exec(src)))ts.push(m);
  let p=0;const at=v=>ts[p]?.[5]===v;
  const bin=(nx,ops)=>()=>{let a=nx();while(ts[p]&&ops.includes(ts[p][5]))a=["b",ts[p++][5],a,nx()];return a;};
@@ -23,7 +23,7 @@ function C(a,b){if(a===null&&b===null)return 0;
 function OP(op,a,b){if(op==="&"){const s=S(a);if(X(s))return s;const t=S(b);return X(t)?t:s+t;}
  if("=<><><=>=".includes(op)){if(X(a))return a;if(X(b))return b;const o=C(a,b);return{"=":o===0,"<>":o!==0,"<":o<0,">":o>0,"<=":o<=0,">=":o>=0}[op];}
  const x=N(a);if(X(x))return x;const y=N(b);if(X(y))return y;const pw=Math.pow(x,y);
- return op==="+"?x+y:op==="-"?x-y:op==="*"?x*y:op==="/"?y===0?EZ:x/y:x===0&&y===0?EU:x===0&&y<0?EZ:Number.isNaN(pw)?EU:fin(pw);}
+ return op==="+"?x+y:op==="-"?x-y:op==="*"?x*y:op==="/"?y===0?EZ:x/y:x===0&&y===0?EU:x===0&&y<0?EZ:!Number.isFinite(pw)?EU:pw;}
 const H=(n,c,r)=>n[0]==="c"?n[1]===c&&n[2]===r:n[0]==="r"?c>=n[1]&&c<=n[3]&&r>=n[2]&&r<=n[4]:n[0]==="b"?H(n[2],c,r)||H(n[3],c,r):n[0]==="u"?H(n[2],c,r):n[0]==="p"?H(n[1],c,r):n[0]==="f"&&n[2].some(a=>H(a,c,r));
 function runBook(text){const grid=new Map(),order=[];
  for(const line of text.split("\n")){if(line==="")continue;
